@@ -1,142 +1,511 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  min-height: 100vh;
+  background: #080808;
+  color: #ffffff;
+  overflow: hidden;
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.page,
+.page * {
+  box-sizing: border-box;
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+/* ---------------- */
+/* CONTEÚDO DO SITE */
+/* ---------------- */
+
+.siteContent {
+  min-height: 100vh;
+  transition: opacity 0.8s ease;
+}
+
+.siteHidden {
+  opacity: 0;
+}
+
+.siteVisible {
+  opacity: 1;
+}
+
+/* ---------------- */
+/* SLIDE */
+/* ---------------- */
+
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slider {
+  width: 200vw;
+  height: 100vh;
 
   display: flex;
-  flex: 1;
+
+  transform: translateX(0);
+
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.sliderOpen {
+  transform: translateX(-100vw);
+}
+
+/* ---------------- */
+/* HERO */
+/* ---------------- */
+
+.hero {
+  width: 100vw;
+  height: 100vh;
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+
+  gap: 32px;
+
+  padding: 24px;
+}
+
+.subtitle {
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.logoWord {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(8px, 2vw, 28px);
+}
+
+.letterButton {
+  border: none;
+  background: transparent;
+
+  font-size: clamp(5rem, 16vw, 18rem);
+  font-weight: 900;
+  line-height: 0.8;
+
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    filter 0.3s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.letterButton:hover {
+  transform: translateY(-12px);
+  filter: drop-shadow(0 0 25px currentColor);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.logoWord:hover .letterButton:not(:hover) {
+  opacity: 0.25;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.hiddenLetter {
+  opacity: 0;
+}
+
+.hint {
+  opacity: 0.6;
+}
+
+/* ---------------- */
+/* LETRA FLUTUANTE */
+/* ---------------- */
+
+.floatingLetter {
+  position: fixed;
+
+  left: calc(50vw + ((var(--letter-index) - 1.5) * 18vw));
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 50;
+
+  font-size: clamp(5rem, 16vw, 18rem);
+  font-weight: 900;
+  line-height: 0.8;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transition:
+    left 0.8s cubic-bezier(0.77, 0, 0.175, 1),
+    top 0.8s cubic-bezier(0.77, 0, 0.175, 1),
+    font-size 0.8s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.2s ease;
+}
+
+.floatingLetterOpen {
+  left: 8vw;
+  top: 50%;
+
+  font-size: clamp(8rem, 22vw, 22rem);
+
+  opacity: 1;
+
+  animation: floatingLetterFade 0.9s ease forwards;
+}
+
+/* ---------------- */
+/* PANEL */
+/* ---------------- */
+
+.panel {
+  width: 100vw;
+  height: 100vh;
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #080808;
+}
+.closeButton {
+  position: absolute;
+
+  top: 28px;
+  right: 28px;
+
+  z-index: 9999;
+
+  border: 2px solid #080808;
+  background: transparent;
+  color: #080808;
+
+  padding: 10px 20px;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+  text-transform: uppercase;
+
+  pointer-events: auto;
+}
+
+.cardContent {
+  width: min(760px, 52vw);
+
+  position: relative;
+
+  z-index: 2;
+
+  margin-left: 28vw;
+}
+
+.cardTitle {
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 0.9;
+  margin-bottom: 24px;
+}
+
+.cardTitle::first-letter {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.cardContent p {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+/* ---------------- */
+/* WHATSAPP */
+/* ---------------- */
+
+.whatsappButton {
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 999;
+
+  background: #25d366;
+  color: #080808;
+
+  text-decoration: none;
+
+  padding: 14px 20px;
+
+  border-radius: 999px;
+
+  font-weight: 700;
+
+  box-shadow: 0 0 25px rgba(37, 211, 102, 0.4);
+
+  transition: all 0.3s ease;
+}
+
+.whatsappButton:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 40px rgba(37, 211, 102, 0.8);
+}
+
+/* ---------------- */
+/* MOBILE */
+/* ---------------- */
+
+@media (max-width: 768px) {
+  .logoWord {
+    flex-direction: column;
+    gap: 0;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .letterButton {
+    font-size: 6rem;
+  }
+
+  .floatingLetter {
+    left: calc(50vw + ((var(--letter-index) - 1.5) * 22vw));
+    font-size: 6rem;
+  }
+
+  .floatingLetterOpen {
+    left: 12vw;
+    font-size: 9rem;
+  }
+
+  .cardContent {
+    width: min(82vw, 520px);
+    margin-left: 18vw;
+  }
+
+  .cardTitle {
+    font-size: clamp(2rem, 10vw, 4rem);
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+/* ---------------- */
+/* MURAL HORIZONTAL PADRÃO */
+/* ---------------- */
 
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.panelGallery {
+  align-items: stretch;
+  justify-content: flex-start;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+.cardContentGallery {
+  width: 100vw;
+  height: 100vh;
+  margin-left: 0;
+
+  display: flex;
+  align-items: stretch;
+}
+
+.muralSection {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  padding: 8vh 8vw 8vh 24vw;
+  box-sizing: border-box;
+}
+
+.muralIntro {
+  width: 520px;
+  min-width: 520px;
+  height: min(560px, 72vh);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  margin-right: 80px;
+
+  scroll-snap-align: start;
+}
+
+.muralIntro .cardTitle {
+  margin-bottom: 28px;
+}
+
+.muralIntro p {
+  max-width: 480px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.muralHint {
+  margin-top: 28px;
+
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.muralTrack {
+  height: min(560px, 72vh);
+
+  display: flex;
+  align-items: stretch;
+
+  gap: 64px;
+
+  padding-right: 160px;
+}
+
+.muralPiece {
+  width: 420px;
+  min-width: 420px;
+  height: min(560px, 72vh);
+
+  display: grid;
+  grid-template-rows: 58% 1fr;
+  gap: 18px;
+
+  scroll-snap-align: center;
+}
+
+.muralPiece:nth-child(even) {
+  grid-template-rows: 1fr 58%;
+}
+
+.muralPhotoArea img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+.muralPhotoArea img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.muralPhotoArea span {
+  font-size: 0.78rem;
+  font-weight: 900;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  opacity: 0.65;
+}
+
+.muralTextArea {
+  width: 100%;
+  height: 100%;
+
+  background: rgba(255, 255, 255, 0.14);
+  border-left: 4px solid rgba(0, 0, 0, 0.45);
+
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+.muralTextArea span {
+  margin-bottom: 10px;
+
+  font-size: 0.78rem;
+  font-weight: 900;
+
+  letter-spacing: 0.18em;
+}
+
+.muralTextArea h2 {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.muralTextArea p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+  .muralSection {
+    padding: 10vh 6vw 10vh 18vw;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .muralIntro {
+    width: 72vw;
+    min-width: 72vw;
+    height: min(520px, 72vh);
+    margin-right: 48px;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .muralTrack {
+    height: min(520px, 72vh);
+    gap: 48px;
+    padding-right: 80px;
+  }
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .muralPiece {
+    width: 72vw;
+    min-width: 72vw;
+    height: min(520px, 72vh);
+    grid-template-rows: 58% 1fr;
+  }
+
+  .muralPiece:nth-child(even) {
+    grid-template-rows: 1fr 58%;
+  }
+}
+@keyframes floatingLetterFade {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
   }
 }

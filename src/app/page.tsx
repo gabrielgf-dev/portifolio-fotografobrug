@@ -1,66 +1,104 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 
+import HeroBrug from "./components/HeroBrug";
+import LetterPanel from "./components/LetterPanel";
+import WhatsAppButton from "./components/WhatsAppButton";
+
+export type LetterKey = "B" | "R" | "U" | "G";
+
+export const sections = {
+  B: {
+    title: "Bem-vindo ao meu site",
+    color: "#ff3131",
+  },
+  R: {
+    title: "Registros do meu olhar fotográfico",
+    color: "#1e90ff",
+  },
+  U: {
+    title: "Universo colorido",
+    color: "#ffd43b",
+  },
+  G: {
+    title: "Galeria Pernambuco",
+    color: "#2ecc71",
+  },
+};
+
+const letters: LetterKey[] = ["B", "R", "U", "G"];
+
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
+
+  const [activeLetter, setActiveLetter] = useState<LetterKey>("B");
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  function openSection(letter: LetterKey) {
+    setActiveLetter(letter);
+    setIsOpen(true);
+  }
+
+  function closeSection() {
+    setIsOpen(false);
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.page}>
+      {showIntro && (
+        <div className="intro-screen">
+          <div className="loader">
+            <div className="loader-square"></div>
+            <div className="loader-square"></div>
+            <div className="loader-square"></div>
+            <div className="loader-square"></div>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      )}
+
+      <div
+        className={`${styles.siteContent} ${
+          showIntro ? styles.siteHidden : styles.siteVisible
+        }`}
+      >
+        <WhatsAppButton />
+
+        <span
+          className={`${styles.floatingLetter} ${
+            isOpen ? styles.floatingLetterOpen : ""
+          }`}
+          style={{
+            color: sections[activeLetter].color,
+            ["--letter-index" as string]: letters.indexOf(activeLetter),
+          }}
+        >
+          {activeLetter}
+        </span>
+
+        <div className={styles.viewport}>
+          <div
+            className={`${styles.slider} ${isOpen ? styles.sliderOpen : ""}`}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <HeroBrug
+              onSelectLetter={openSection}
+              activeLetter={activeLetter}
+              isOpen={isOpen}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <LetterPanel activeLetter={activeLetter} onClose={closeSection} />
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
