@@ -9,7 +9,7 @@ const universoItems = [
   {
     type: "image" as const,
     title: "Projeto 01",
-    text: "Espaço para imagem de projeto, ação, campanha ou registro visual.",
+    text: "xxxxxxxxxxxxx xxx xxxxxx xxxxxx xxxx xxx xxxxxxxxxx xxx xxx xx xxxx xxx xxxx.",
     image: "/public/universo/foto-1.jpg",
   },
   {

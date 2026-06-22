@@ -139,6 +139,8 @@
   font-size: clamp(5rem, 16vw, 18rem);
   font-weight: 900;
   line-height: 0.8;
+  font-family: Arial, Helvetica, sans-serif;
+
 
   pointer-events: none;
 
@@ -184,6 +186,7 @@
 
   color: #080808;
 }
+
 .closeButton {
   position: absolute;
 
@@ -202,7 +205,11 @@
 
   cursor: pointer;
 
+  font-family: var(--font-space), Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
   font-weight: 700;
+
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 
   pointer-events: auto;
@@ -219,22 +226,32 @@
 }
 
 .cardTitle {
+  font-family: var(--font-impact), Impact, "Arial Black", sans-serif;
+
   font-size: clamp(2.5rem, 6vw, 6rem);
-  line-height: 0.9;
+  line-height: 0.85;
+
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+
   margin-bottom: 24px;
 }
 
 .cardTitle::first-letter {
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
+  color: #000000;
+
+  font-size: 1.15em;
+  line-height: 0.8;
 }
 
 .cardContent p {
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  line-height: 1.7;
   max-width: 700px;
+
+  font-family: var(--font-space), Arial, Helvetica, sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 500;
+
+  line-height: 1.7;
 }
 
 /* ---------------- */
@@ -320,6 +337,8 @@
 
   display: flex;
   align-items: stretch;
+
+  z-index: 1;
 }
 
 .muralSection {
@@ -336,8 +355,24 @@
   scroll-behavior: smooth;
 
   padding: 8vh 8vw 8vh 24vw;
+
   box-sizing: border-box;
 }
+
+.muralSection::-webkit-scrollbar {
+  height: 8px;
+}
+
+.muralSection::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.muralSection::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+}
+
+/* INTRO DO MURAL */
 
 .muralIntro {
   width: 520px;
@@ -348,7 +383,7 @@
   flex-direction: column;
   justify-content: center;
 
-  margin-right: 80px;
+  margin-right: 120px;
 
   scroll-snap-align: start;
 }
@@ -359,6 +394,7 @@
 
 .muralIntro p {
   max-width: 480px;
+
   font-size: 1.2rem;
   line-height: 1.6;
 }
@@ -368,38 +404,108 @@
 
   font-size: 0.8rem;
   font-weight: 900;
+
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
+/* FAIXA HORIZONTAL */
+
 .muralTrack {
-  height: min(560px, 72vh);
+  height: min(620px, 76vh);
 
   display: flex;
-  align-items: stretch;
+  align-items: center;
 
-  gap: 64px;
+  gap: 120px;
 
-  padding-right: 160px;
+  padding-right: 200px;
 }
 
-.muralPiece {
-  width: 420px;
-  min-width: 420px;
-  height: min(560px, 72vh);
+/* CADA CONJUNTO TEXTO + FOTO */
+
+.muralGroup {
+  width: 460px;
+  min-width: 460px;
+  height: 100%;
 
   display: grid;
-  grid-template-rows: 58% 1fr;
-  gap: 18px;
+  grid-template-rows: 180px 1fr;
+  gap: 28px;
 
   scroll-snap-align: center;
 }
 
-.muralPiece:nth-child(even) {
-  grid-template-rows: 1fr 58%;
+.muralGroup:nth-child(even) {
+  grid-template-rows: 1fr 180px;
 }
 
-.muralPhotoArea img {
+/* alternância leve, mas organizada */
+.muralGroupTop {
+  transform: translateY(-24px);
+}
+
+.muralGroupBottom {
+  transform: translateY(24px);
+}
+
+/* BLOCO DE TEXTO */
+
+.muralTextBlock {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 8px 0;
+
+  color: #080808;
+}
+
+.muralTextBlock span {
+  margin-bottom: 10px;
+
+  font-size: 0.75rem;
+  font-weight: 900;
+
+  letter-spacing: 0.18em;
+}
+
+.muralTextBlock h2 {
+  max-width: 360px;
+
+  font-size: clamp(1.5rem, 2.2vw, 2.3rem);
+  line-height: 1;
+
+  margin-bottom: 14px;
+}
+
+.muralTextBlock p {
+  max-width: 360px;
+
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* BLOCO DE IMAGEM */
+
+.muralImageBlock {
+  width: 100%;
+
+  border: 0px solid #080808;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.muralImageBlock img {
   width: 100%;
   height: 100%;
 
@@ -408,60 +514,95 @@
   display: block;
 }
 
-.muralPhotoArea img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  display: block;
-}
-
-.muralPhotoArea span {
-  font-size: 0.78rem;
+.muralImageBlock span {
+  font-size: 0.8rem;
   font-weight: 900;
 
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 
   opacity: 0.65;
 }
 
-.muralTextArea {
-  width: 100%;
-  height: 100%;
+/* FORMATOS DE FOTO */
 
-  background: rgba(255, 255, 255, 0.14);
-  border-left: 4px solid rgba(0, 0, 0, 0.45);
-
-  padding: 24px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  box-sizing: border-box;
+.muralImageLandscape {
+  height: 300px;
 }
 
-.muralTextArea span {
-  margin-bottom: 10px;
-
-  font-size: 0.78rem;
-  font-weight: 900;
-
-  letter-spacing: 0.18em;
+.muralImagePortrait {
+  height: 440px;
+  width: 330px;
+  justify-self: center;
 }
 
-.muralTextArea h2 {
-  font-size: 2rem;
-  line-height: 1;
-  margin-bottom: 12px;
+.muralImageSquare {
+  height: 340px;
+  width: 340px;
+  justify-self: center;
 }
 
-.muralTextArea p {
-  font-size: 1rem;
-  line-height: 1.45;
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .muralSection {
+    padding: 10vh 6vw 10vh 18vw;
+  }
+
+  .muralIntro {
+    width: 74vw;
+    min-width: 74vw;
+    height: min(520px, 72vh);
+
+    margin-right: 72px;
+  }
+
+  .muralTrack {
+    height: min(560px, 74vh);
+
+    gap: 72px;
+
+    padding-right: 100px;
+  }
+
+  .muralGroup {
+    width: 74vw;
+    min-width: 74vw;
+
+    grid-template-rows: 170px 1fr;
+    gap: 22px;
+  }
+
+  .muralGroup:nth-child(even) {
+    grid-template-rows: 1fr 170px;
+  }
+
+  .muralGroupTop,
+  .muralGroupBottom {
+    transform: translateY(0);
+  }
+
+  .muralImageLandscape {
+    height: 260px;
+  }
+
+  .muralImagePortrait {
+    height: 340px;
+    width: 250px;
+  }
+
+  .muralImageSquare {
+    height: 270px;
+    width: 270px;
+  }
+
+  .muralTextBlock h2,
+  .muralTextBlock p {
+    max-width: 100%;
+  }
 }
+
+ 
 
 @media (max-width: 768px) {
   .muralSection {

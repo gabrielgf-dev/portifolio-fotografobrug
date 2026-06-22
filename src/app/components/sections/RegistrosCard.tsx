@@ -39,7 +39,7 @@ const registrosItems = [
 export default function RegistrosCard() {
   return (
     <MuralHorizontal
-      title="Registros do meu olhar fotográfico"
+      title="Registros do meu percursso"
       intro="Uma sequência de fotografias, textos e espaços visuais para apresentar meu olhar autoral."
       items={registrosItems}
     />
